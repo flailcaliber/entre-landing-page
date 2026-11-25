@@ -17,7 +17,7 @@ const sharp  = require('sharp');
 const { execFileSync } = require('child_process');
 
 // og-beta.png was the "The beta is live." homepage (kept for old shares)
-const OG_NAME = 'og-home.png';
+const OG_NAME = 'og-home-2.png';
 const ROOT    = path.join(__dirname, '..');
 const outPath = path.join(ROOT, 'assets', OG_NAME);
 

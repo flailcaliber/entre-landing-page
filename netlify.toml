@@ -107,11 +107,11 @@
   status = 200
   force = true
 
-# "Get Entre" everywhere (guest page, guest emails). Point it at the App Store
-# listing once it's live; nothing else needs to change.
+# "Get Entre" everywhere (guest page, guest emails): the App Store listing
+# (live since 2026-11-18). Change only this line to move it.
 [[redirects]]
   from = "/app"
-  to = "https://testflight.apple.com/join/BA1QZhgP"
+  to = "https://apps.apple.com/app/entre-meet-in-the-middle/id6771185671"
   status = 302
 
 [[redirects]]
