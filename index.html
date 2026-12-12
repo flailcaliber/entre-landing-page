@@ -13,7 +13,7 @@
   <meta property="og:description" content="Find restaurants halfway between you and a friend. Use it on the web, or get the iPhone app on the App Store." />
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://www.entre.nyc" />
-  <meta property="og:image"       content="https://www.entre.nyc/assets/og-home-2.png" />
+  <meta property="og:image"       content="https://www.entre.nyc/assets/og-home-3.png" />
   <meta property="og:image:width"  content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt"    content="Entre homepage: Go get lunch with your friends." />
@@ -23,7 +23,7 @@
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Entre · Go get lunch with your friends" />
   <meta name="twitter:description" content="Find restaurants halfway between you and a friend. Use it on the web, or get the iPhone app on the App Store." />
-  <meta name="twitter:image"       content="https://www.entre.nyc/assets/og-home-2.png" />
+  <meta name="twitter:image"       content="https://www.entre.nyc/assets/og-home-3.png" />
   <meta name="twitter:image:alt"   content="Entre homepage: Go get lunch with your friends." />
 
   <link rel="icon" type="image/svg+xml" href="assets/entre-mark.svg">
@@ -276,7 +276,7 @@
       .edge-fade { display: none; }
     }
 
-    /* ─── Hero / beta ───────────────────────────────────── */
+    /* ─── Hero / home ───────────────────────────────────── */
     .hero {
       position: relative;
       min-height: 100vh;
@@ -1081,7 +1081,7 @@
 
   <!-- Nav -->
   <nav class="nav" id="nav" aria-label="Primary">
-    <a class="wordmark" href="#beta" aria-label="Entre home">
+    <a class="wordmark" href="/home" aria-label="Entre home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 70" fill="none" height="28" aria-hidden="true">
         <path d="M 37.6 12 A 18 18 0 1 0 37.6 30" stroke="#131220" stroke-width="3" stroke-linecap="round"/>
         <line x1="4"  y1="21" x2="35" y2="21" stroke="#131220" stroke-width="3" stroke-linecap="round"/>
@@ -1093,7 +1093,7 @@
 
     <div class="nav-links" id="navLinks">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-      <a class="nav-link" href="#beta" data-section="beta">Beta</a>
+      <a class="nav-link" href="/home" data-section="home">Home</a>
       <a class="nav-link" href="#what" data-section="what">What we are</a>
     </div>
 
@@ -1106,11 +1106,11 @@
   <main>
 
     <!-- ── Beta announcement ─────────────────────────────── -->
-    <section class="hero" id="beta" aria-labelledby="beta-title">
+    <section class="hero" id="home" aria-labelledby="home-title">
       <div class="container hero-grid">
 
         <div class="hero-copy">
-          <h1 id="beta-title">
+          <h1 id="home-title">
             <span class="sr-only">Go get lunch with your friends, family, coworkers, clients and prospects</span>
             <span class="line rise d2" aria-hidden="true">Go get lunch with</span>
             <span class="line swap-line rise d3" aria-hidden="true">your <span class="marker swap" id="heroSwap"><span class="swap-sizer">friends</span><span class="swap-word">friends</span></span></span>
@@ -1369,7 +1369,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <a class="wordmark" href="#beta" aria-label="Entre home">
+        <a class="wordmark" href="/home" aria-label="Entre home">
           <span class="wordmark-text" style="display:inline">entr<em>e</em></span>
         </a>
         <p class="footer-tag">Meet in the middle. © 2026 Entre</p>
@@ -1518,6 +1518,19 @@
       clearTimeout(navJumpTimer);
       navJumpTimer = setTimeout(endNavJump, 1500); // fallback if scrollend never fires
     }));
+
+    // Home (the tab and the logos) glides back to the top and shows a clean
+    // www.entre.nyc/home in the address bar: no "#", no page reload (Sam, 2026-12-06).
+    // /home is served by netlify.toml; without JavaScript the link just opens it.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('a[href="/home"]').forEach(a => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      history.replaceState(history.state, '', '/home');
+    }));
+    // Old links to the section by its former name land on /home too
+    if (location.hash === '#beta') history.replaceState(history.state, '', '/home');
 
     // The user grabbing the page mid-jump hands control back to scrolling
     ['wheel', 'touchstart', 'keydown'].forEach(evt =>

@@ -87,6 +87,13 @@
   to = "/index.html"
   status = 200
 
+# The homepage's Home tab and logo show www.entre.nyc/home (2026-12-06).
+# Like /about, it always shows the homepage, even when signed in.
+[[redirects]]
+  from = "/home"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/join/*"
   to = "/join.html"
